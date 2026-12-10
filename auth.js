@@ -1,17 +1,18 @@
 // khutwa-freelance — تسجيل الدخول عبر Supabase.
 // ============================================================
-// ⚠️ إعداد مطلوب قبل أن يعمل تسجيل الدخول:
-// 1) أنشئ مشروعًا مجانيًا على https://supabase.com
-// 2) فعّل Email OTP من Authentication ← Providers ← Email
-// 3) فعّل Google من Authentication ← Providers ← Google
-// 4) ضع Site URL و Redirect URL = https://svuru.github.io/khutwa-freelance/
-// 5) انسخ Project URL و anon key من Settings ← API والصقهما هنا.
+// المشروع الحقيقي (أُنشئ 2026-12-10):
+// - الاسم: khutwa-freelance — المنظمة: Miro-business — الباقة: Free
+// - المنطقة: North EU (Stockholm) — المرجع: uorrwywtmmelyjsepfza
+// - Email OTP مفعّل (كود من 8 أرقام، صالح 3600 ثانية)
+// - Site URL و Redirect URL = https://svuru.github.io/khutwa-freelance/
+// - مزوّد Google معطّل حاليًا — زر جوجل يعرض رسالة بذلك ولا يحاول
+//   تسجيل الدخول، حتى تُضاف بيانات Google OAuth في Supabase.
 // ⚠️ لا تضع مفتاح service_role هنا أبدًا — هو مفتاح إداري سري.
-// طالما بقيت القيم الافتراضية أدناه، سيعرض الموقع رسالة
-// "لم يتم إعداد تسجيل الدخول بعد" بدلًا من أن يتعطل.
+// المفتاح أدناه هو المفتاح العام (publishable / anon) المخصص
+// للاستخدام من المتصفح.
 // ============================================================
-var SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"; // ضع رابط مشروع Supabase هنا
-var SUPABASE_ANON_KEY = "YOUR-ANON-KEY"; // ضع مفتاح anon هنا (المفتاح العام، وليس service_role)
+var SUPABASE_URL = "https://uorrwywtmmelyjsepfza.supabase.co"; // رابط مشروع Supabase
+var SUPABASE_ANON_KEY = "sb_publishable_oACd819fTt5t4hOjoanjvQ_gHYb4TsK"; // المفتاح العام (publishable)، وليس service_role
 
 var CONFIGURED = SUPABASE_URL.indexOf("YOUR-PROJECT") === -1 &&
   SUPABASE_ANON_KEY.indexOf("YOUR-ANON-KEY") === -1;
@@ -87,16 +88,9 @@ function signOut() {
 }
 
 function signInWithGoogle() {
-  if (!authConfigured()) {
-    setAuthMsg("لم يتم إعداد تسجيل الدخول بعد — على صاحب الموقع إدخال بيانات Supabase في ملف auth.js.", "error");
-    return;
-  }
-  supabaseClient.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: window.location.origin + window.location.pathname }
-  }).then(function (res) {
-    if (res.error) { setAuthMsg("تعذر تسجيل الدخول بجوجل: " + res.error.message, "error"); }
-  });
+  // مزوّد Google معطّل في مشروع Supabase — لا نحاول تسجيل الدخول
+  // بجوجل حتى تُضاف بيانات Google OAuth، بل نعرض رسالة واضحة.
+  setAuthMsg("تسجيل الدخول بجوجل غير مفعّل بعد — استخدم الإيميل وكود التأكيد.", "error");
 }
 
 function sendCode() {
@@ -111,7 +105,7 @@ function sendCode() {
     if (res.error) { setAuthMsg("تعذر إرسال الكود: " + res.error.message, "error"); return; }
     pendingEmail = email;
     document.getElementById("auth-code-step").hidden = false;
-    setAuthMsg("تم إرسال كود من 6 أرقام إلى بريدك — اكتبه هنا.", "ok");
+    setAuthMsg("تم إرسال كود من 8 أرقام إلى بريدك — اكتبه هنا.", "ok");
   });
 }
 

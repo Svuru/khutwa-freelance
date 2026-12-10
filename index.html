@@ -70,7 +70,7 @@
       <div class="container">
         <h2>إزاي تشتغل؟</h2>
         <ol class="steps">
-          <li><strong>1 — سجّل الدخول</strong><span>بجوجل، أو بالإيميل وكود تأكيد من 6 أرقام.</span></li>
+          <li><strong>1 — سجّل الدخول</strong><span>بالإيميل وكود تأكيد من 8 أرقام.</span></li>
           <li><strong>2 — اختار الخدمة</strong><span>دور وفلتر لحد ما تلاقي الخدمة المناسبة ليك، وشوف التفاصيل والسعر المبدئي ومدة التنفيذ.</span></li>
           <li><strong>3 — اطلب على واتساب</strong><span>دوس على زر الطلب، هتتفتح رسالة جاهزة فيها اسم الخدمة والمستقل — ابعتها وخلاص.</span></li>
         </ol>
@@ -127,7 +127,7 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <button class="modal-close" id="auth-close" type="button" aria-label="إغلاق">✕</button>
       <h3 id="auth-title">تسجيل الدخول</h3>
-      <p class="auth-hint">سجّل الدخول بجوجل، أو بالإيميل وكود تأكيد من 6 أرقام.</p>
+      <p class="auth-hint">سجّل الدخول بالإيميل وكود تأكيد من 8 أرقام. (تسجيل الدخول بجوجل غير مفعّل بعد.)</p>
       <button class="btn btn-google" type="button" id="auth-google">تسجيل الدخول بجوجل</button>
       <p class="auth-hint">— أو بالإيميل —</p>
       <div class="auth-form">
@@ -138,8 +138,8 @@
         <button class="btn btn-primary" type="button" id="auth-send-code">ابعت كود التأكيد</button>
         <div id="auth-code-step" hidden>
           <label>
-            كود التأكيد (6 أرقام)
-            <input type="text" id="auth-code" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+            كود التأكيد (8 أرقام)
+            <input type="text" id="auth-code" placeholder="12345678" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
           </label>
           <button class="btn btn-primary" type="button" id="auth-verify-code" style="width:100%; margin-top:12px;">تأكيد الكود وتسجيل الدخول</button>
         </div>
