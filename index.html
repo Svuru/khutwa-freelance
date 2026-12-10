@@ -16,6 +16,9 @@
         <a href="#how">إزاي تشتغل؟</a>
         <a href="#request">اطلب خدمة</a>
       </nav>
+      <div class="auth-area" id="auth-area">
+        <button class="btn btn-auth" type="button" id="auth-login-btn">تسجيل الدخول</button>
+      </div>
     </div>
   </header>
 
@@ -24,7 +27,7 @@
       <div class="container">
         <p class="demo-badge">⚠️ نسخة تجريبية — كل الأسماء والأسعار والبيانات في الصفحة دي أمثلة للعرض فقط، مش بيانات حقيقية.</p>
         <h1>اعرض خدمتك، واستقبل طلباتك على واتساب</h1>
-        <p class="hero-sub">خطوة واجهة عربية بسيطة للمستقلين: اعرض خدماتك وأسعارك ومدة التنفيذ، والعميل يطلبك في دقيقة — برسالة واتساب جاهزة، من غير تسجيل ولا تعقيد.</p>
+        <p class="hero-sub">خطوة واجهة عربية بسيطة للمستقلين: اعرض خدماتك وأسعارك ومدة التنفيذ، والعميل يطلبك في دقيقة — سجّل الدخول بجوجل أو بالإيميل وكود تأكيد، وبعدها اطلب برسالة واتساب جاهزة.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#services">تصفح الخدمات</a>
           <a class="btn btn-ghost" href="#how">إزاي تشتغل؟</a>
@@ -67,8 +70,8 @@
       <div class="container">
         <h2>إزاي تشتغل؟</h2>
         <ol class="steps">
-          <li><strong>1 — اختار الخدمة</strong><span>دور وفلتر لحد ما تلاقي الخدمة المناسبة ليك.</span></li>
-          <li><strong>2 — شوف التفاصيل</strong><span>السعر المبدئي، مدة التنفيذ، والتقييم — كل حاجة واضحة قبل ما تطلب.</span></li>
+          <li><strong>1 — سجّل الدخول</strong><span>بجوجل، أو بالإيميل وكود تأكيد من 6 أرقام.</span></li>
+          <li><strong>2 — اختار الخدمة</strong><span>دور وفلتر لحد ما تلاقي الخدمة المناسبة ليك، وشوف التفاصيل والسعر المبدئي ومدة التنفيذ.</span></li>
           <li><strong>3 — اطلب على واتساب</strong><span>دوس على زر الطلب، هتتفتح رسالة جاهزة فيها اسم الخدمة والمستقل — ابعتها وخلاص.</span></li>
         </ol>
       </div>
@@ -92,7 +95,11 @@
             <textarea id="request-details" rows="3" placeholder="مثال: محتاج شعار لمحل حلويات، والألوان المفضلة أخضر وذهبي." required></textarea>
           </label>
           <button class="btn btn-whatsapp" type="submit">ابعت الطلب على واتساب</button>
-          <p class="form-note">بالضغط على الزر، هيتفتح واتساب برسالة جاهزة — انت اللي بتبعتها، مفيش بيانات بتتخزن هنا.</p>
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</span>
+          </label>
+          <p class="form-note">تسجيل الدخول مطلوب لإرسال الطلب. بالضغط على الزر، هيتفتح واتساب برسالة جاهزة — انت اللي بتبعتها. بريدك بيتحفظ عند مزوّد المصادقة (Supabase) بس، وشوف <a href="privacy.html">سياسة الخصوصية</a>.</p>
         </form>
       </div>
     </section>
@@ -101,6 +108,8 @@
   <footer class="site-footer">
     <div class="container">
       <p><strong>خطوة — khutwa-freelance</strong> · واجهة عربية بسيطة للمستقلين والعملاء.</p>
+      <p class="footer-links"><a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+      <p class="footer-note">كود الموقع مرخّص بموجب رخصة MIT — انظر ملف LICENSE في المستودع.</p>
       <p class="footer-note">كل البيانات المعروضة أمثلة تجريبية. لاستبدالها ببيانات حقيقية، عدّل ملف <code>app.js</code> والرقم في <code>WHATSAPP_NUMBER</code> — التفاصيل في ملف <code>README.md</code>.</p>
     </div>
   </footer>
@@ -113,6 +122,35 @@
     </div>
   </div>
 
+  <div class="modal" id="auth-modal" hidden>
+    <div class="modal-backdrop" id="auth-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" id="auth-close" type="button" aria-label="إغلاق">✕</button>
+      <h3 id="auth-title">تسجيل الدخول</h3>
+      <p class="auth-hint">سجّل الدخول بجوجل، أو بالإيميل وكود تأكيد من 6 أرقام.</p>
+      <button class="btn btn-google" type="button" id="auth-google">تسجيل الدخول بجوجل</button>
+      <p class="auth-hint">— أو بالإيميل —</p>
+      <div class="auth-form">
+        <label>
+          البريد الإلكتروني
+          <input type="email" id="auth-email" placeholder="name@example.com" autocomplete="email" required>
+        </label>
+        <button class="btn btn-primary" type="button" id="auth-send-code">ابعت كود التأكيد</button>
+        <div id="auth-code-step" hidden>
+          <label>
+            كود التأكيد (6 أرقام)
+            <input type="text" id="auth-code" placeholder="123456" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+          </label>
+          <button class="btn btn-primary" type="button" id="auth-verify-code" style="width:100%; margin-top:12px;">تأكيد الكود وتسجيل الدخول</button>
+        </div>
+      </div>
+      <p class="auth-msg" id="auth-msg" aria-live="polite"></p>
+      <p class="auth-hint">بالتسجيل أنت توافق على <a href="terms.html">شروط الاستخدام</a> و<a href="privacy.html">سياسة الخصوصية</a>.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="app.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>

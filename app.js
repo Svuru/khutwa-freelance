@@ -145,6 +145,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.getElementById("request-form").addEventListener("submit", function (e) {
     e.preventDefault();
+    var consent = document.getElementById("consent");
+    if (consent && !consent.checked) {
+      alert("من فضلك وافق على شروط الاستخدام وسياسة الخصوصية أولًا.");
+      return;
+    }
+    if (!window.KhutwaAuth || !window.KhutwaAuth.isSignedIn()) {
+      if (window.KhutwaAuth) { window.KhutwaAuth.openLogin("سجّل الدخول أولًا عشان تبعت الطلب."); }
+      return;
+    }
     var select = document.getElementById("request-service");
     var s = null;
     for (var i = 0; i < SERVICES.length; i++) { if (String(SERVICES[i].id) === select.value) { s = SERVICES[i]; } }
