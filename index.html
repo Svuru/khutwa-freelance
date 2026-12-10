@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خطوة — واجهة عربية بسيطة تساعد المستقلين على عرض خدماتهم واستقبال طلبات العملاء عبر WhatsApp.">
+  <title>خطوة | اعرض خدمتك واستقبل طلباتك عبر واتساب</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">خطوة <span>khutwa</span></a>
+      <nav class="main-nav">
+        <a href="#services">الخدمات</a>
+        <a href="#how">إزاي تشتغل؟</a>
+        <a href="#request">اطلب خدمة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="demo-badge">⚠️ نسخة تجريبية — كل الأسماء والأسعار والبيانات في الصفحة دي أمثلة للعرض فقط، مش بيانات حقيقية.</p>
+        <h1>اعرض خدمتك، واستقبل طلباتك على واتساب</h1>
+        <p class="hero-sub">خطوة واجهة عربية بسيطة للمستقلين: اعرض خدماتك وأسعارك ومدة التنفيذ، والعميل يطلبك في دقيقة — برسالة واتساب جاهزة، من غير تسجيل ولا تعقيد.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">تصفح الخدمات</a>
+          <a class="btn btn-ghost" href="#how">إزاي تشتغل؟</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="stat-count">6</strong><span>خدمة معروضة (أمثلة)</span></div>
+          <div><strong>5</strong><span>تصنيفات</span></div>
+          <div><strong>واتساب</strong><span>تواصل مباشر</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <h2>الخدمات المعروضة</h2>
+        <p class="section-sub">دور على الخدمة اللي محتاجها، أو فلتر حسب التصنيف. كل البطاقات اللي تحت أمثلة توضيحية.</p>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span class="sr-only">ابحث عن خدمة أو مستقل</span>
+            <input type="search" id="search" placeholder="ابحث عن خدمة أو مستقل… مثال: تصميم، مواقع" autocomplete="off">
+          </label>
+          <div class="filters" id="filters" role="group" aria-label="فلترة حسب التصنيف">
+            <button class="filter-btn active" data-category="all" type="button">الكل</button>
+            <button class="filter-btn" data-category="تصميم" type="button">تصميم</button>
+            <button class="filter-btn" data-category="برمجة" type="button">برمجة</button>
+            <button class="filter-btn" data-category="كتابة" type="button">كتابة</button>
+            <button class="filter-btn" data-category="تسويق" type="button">تسويق</button>
+            <button class="filter-btn" data-category="ترجمة" type="button">ترجمة</button>
+          </div>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="cards" id="cards"></div>
+        <p class="empty" id="empty" hidden>مفيش نتائج مطابقة لبحثك — جرّب كلمة تانية أو تصنيف تاني.</p>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="container">
+        <h2>إزاي تشتغل؟</h2>
+        <ol class="steps">
+          <li><strong>1 — اختار الخدمة</strong><span>دور وفلتر لحد ما تلاقي الخدمة المناسبة ليك.</span></li>
+          <li><strong>2 — شوف التفاصيل</strong><span>السعر المبدئي، مدة التنفيذ، والتقييم — كل حاجة واضحة قبل ما تطلب.</span></li>
+          <li><strong>3 — اطلب على واتساب</strong><span>دوس على زر الطلب، هتتفتح رسالة جاهزة فيها اسم الخدمة والمستقل — ابعتها وخلاص.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="request" class="request">
+      <div class="container">
+        <h2>اطلب خدمة</h2>
+        <p class="section-sub">اختار خدمة من القايمة، اكتب طلبك في سطرين، ودوس زر واتساب — الرسالة هتتجهز لوحدها.</p>
+        <form id="request-form" class="request-form">
+          <label>
+            الخدمة
+            <select id="request-service" required></select>
+          </label>
+          <label>
+            اسمك
+            <input type="text" id="request-name" placeholder="مثال: محمد" required>
+          </label>
+          <label>
+            تفاصيل طلبك
+            <textarea id="request-details" rows="3" placeholder="مثال: محتاج شعار لمحل حلويات، والألوان المفضلة أخضر وذهبي." required></textarea>
+          </label>
+          <button class="btn btn-whatsapp" type="submit">ابعت الطلب على واتساب</button>
+          <p class="form-note">بالضغط على الزر، هيتفتح واتساب برسالة جاهزة — انت اللي بتبعتها، مفيش بيانات بتتخزن هنا.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>خطوة — khutwa-freelance</strong> · واجهة عربية بسيطة للمستقلين والعملاء.</p>
+      <p class="footer-note">كل البيانات المعروضة أمثلة تجريبية. لاستبدالها ببيانات حقيقية، عدّل ملف <code>app.js</code> والرقم في <code>WHATSAPP_NUMBER</code> — التفاصيل في ملف <code>README.md</code>.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
