@@ -102,7 +102,7 @@ function sendCode() {
     return;
   }
   setAuthMsg("جارٍ إرسال الكود…", "");
-  supabaseClient.auth.signInWithOtp({ email: email }).then(function (res) {
+  supabaseClient.auth.signInWithOtp({ email: email, options: { emailRedirectTo: "https://svuru.github.io/khutwa-freelance/" } }).then(function (res) {
     if (res.error) { setAuthMsg("تعذر إرسال الكود: " + res.error.message, "error"); return; }
     pendingEmail = email;
     document.getElementById("auth-code-step").hidden = false;
