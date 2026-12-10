@@ -166,6 +166,8 @@ h2 { font-size: 1.6rem; margin: 0 0 8px; }
 .btn-ghost-dark { background: transparent; color: var(--text); border: 2px solid var(--border); padding: 8px 16px; font-size: 0.95rem; }
 .btn-google { background: #fff; color: #1d2733; border: 2px solid var(--border); width: 100%; }
 .btn-google:hover { border-color: var(--primary); }
+.btn-google:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-google:disabled:hover { border-color: var(--border); }
 .auth-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
 .auth-tabs button { flex: 1; padding: 10px; border: 1px solid var(--border); background: #f7f5f0; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 700; }
 .auth-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
